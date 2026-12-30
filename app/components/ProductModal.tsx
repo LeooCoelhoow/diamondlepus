@@ -280,36 +280,33 @@ export default function ProductModal({
 
           {/* Value Proposition Presentation Cards */}
           <div className="modal-value-props">
-            <div className="value-prop-card">
-              <div className="value-prop-icon"></div>
-              <div className="value-prop-text">
-                <strong>Impressão 3D de Alta Resolução</strong>
-                <p>
-                  Geometria lapidada com precisão dimensional e estética
-                  orgânica sofisticada.
-                </p>
+            {(
+              product.valueProps || [
+                {
+                  title: "Impressão 3D de Alta Resolução",
+                  description:
+                    "Geometria lapidada com precisão dimensional e estética refinada.",
+                },
+                {
+                  title: "Design Funcional Autoral",
+                  description:
+                    "Desenvolvido sob medida para aliar usabilidade, resistência e estilo.",
+                },
+                {
+                  title: "Gravação Exclusiva",
+                  description:
+                    "Opção de personalização para tornar sua peça verdadeiramente única.",
+                },
+              ]
+            ).map((vp, idx) => (
+              <div key={idx} className="value-prop-card">
+                <div className="value-prop-icon"></div>
+                <div className="value-prop-text">
+                  <strong>{vp.title}</strong>
+                  <p>{vp.description}</p>
+                </div>
               </div>
-            </div>
-            <div className="value-prop-card">
-              <div className="value-prop-icon"></div>
-              <div className="value-prop-text">
-                <strong>Empunhadura Ergonômica</strong>
-                <p>
-                  Encaixe perfeito para latas de 350ml e 473ml, mantendo o
-                  conforto térmico da pegada.
-                </p>
-              </div>
-            </div>
-            <div className="value-prop-card">
-              <div className="value-prop-icon"></div>
-              <div className="value-prop-text">
-                <strong>Gravação Exclusiva</strong>
-                <p>
-                  Opção de iniciais em relevo no escudo frontal para tornar sua
-                  peça verdadeiramente única.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Detailed Product Long Description */}

@@ -14,6 +14,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Center, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { Product3DModel } from "../data/products";
 
 /* ── Error boundary to catch WebGL / load errors gracefully ── */
 class ModelErrorBoundary extends Component<
@@ -92,6 +93,8 @@ function ModelMesh({ modelUrl }: ModelMeshProps) {
 /* ── Preload GLB models for instant switching ── */
 useGLTF.preload("/products/disup/Disup-branco.glb");
 useGLTF.preload("/products/disup/Disup-preto.glb");
+useGLTF.preload("/products/KitParede/KITPAREDE-BRANCO.glb");
+useGLTF.preload("/products/KitParede/KITPAREDE-PRETO.glb");
 
 /* ── Inner 3D Scene ── */
 interface SceneProps {
@@ -99,6 +102,7 @@ interface SceneProps {
   isInteracting: boolean;
   setIsInteracting: (val: boolean) => void;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
+  scale?: number;
 }
 
 function SceneContents({
@@ -106,6 +110,7 @@ function SceneContents({
   isInteracting,
   setIsInteracting,
   controlsRef,
+  scale = 0.016,
 }: SceneProps) {
   const groupRef = useRef<THREE.Group>(null!);
   const resumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -150,7 +155,7 @@ function SceneContents({
       <ModelErrorBoundary fallback={<Fallback3DPlaceholder />}>
         <Suspense fallback={<Fallback3DPlaceholder />}>
           <group ref={groupRef}>
-            <Center scale={0.016}>
+            <Center scale={scale}>
               <ModelMesh key={modelUrl} modelUrl={modelUrl} />
             </Center>
           </group>
@@ -175,24 +180,36 @@ function SceneContents({
 
 /* ── Main Product3DViewer Component ── */
 export interface Product3DViewerProps {
-  activeColor: "branco" | "preto";
+  activeColor: "branco" | "preto" | string;
   onColorChange?: (color: "branco" | "preto") => void;
   badge?: string;
+  models?: Product3DModel[];
+  productName?: string;
+  scale?: number;
 }
 
 export default function Product3DViewer({
   activeColor,
   onColorChange,
   badge = "Personalizável",
+  models,
+  productName,
+  scale,
 }: Product3DViewerProps) {
   const [isInteracting, setIsInteracting] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
 
+  const activeModel =
+    models?.find((m) => m.id === activeColor) || models?.[0];
+
   const modelPath =
-    activeColor === "preto"
+    activeModel?.modelUrl ||
+    (activeColor === "preto"
       ? "/products/disup/Disup-preto.glb"
-      : "/products/disup/Disup-branco.glb";
+      : "/products/disup/Disup-branco.glb");
+
+  const effectiveScale = activeModel?.scale ?? scale ?? 0.016;
 
   const handleInteractionStart = () => {
     setIsInteracting(true);
@@ -234,6 +251,7 @@ export default function Product3DViewer({
           isInteracting={isInteracting}
           setIsInteracting={setIsInteracting}
           controlsRef={controlsRef}
+          scale={effectiveScale}
         />
       </Canvas>
 
@@ -251,48 +269,82 @@ export default function Product3DViewer({
         <div
           className="product-3d-color-picker"
           role="group"
-          aria-label="Selecionar cor do modelo 3D"
+          aria-label={`Selecionar cor de ${productName || "produto"}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <button
-            type="button"
-            className={`color-pill ${activeColor === "branco" ? "active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onColorChange?.("branco");
-            }}
-            aria-label="Ver DISUP na cor Branca"
-            title="DISUP Branco"
-          >
-            <span
-              className="color-dot"
-              style={{
-                background: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)",
-                border: "1px solid rgba(255, 255, 255, 0.4)",
-              }}
-            />
-            <span className="color-label">Branco</span>
-          </button>
+          {models && models.length > 0 ? (
+            models.map((model) => (
+              <button
+                key={model.id}
+                type="button"
+                className={`color-pill ${activeColor === model.id ? "active" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onColorChange?.(model.id as "branco" | "preto");
+                }}
+                aria-label={`Ver ${productName || model.name} na cor ${model.colorName}`}
+                title={`${productName || model.name} - ${model.colorName}`}
+              >
+                <span
+                  className="color-dot"
+                  style={{
+                    background:
+                      model.colorGradient ||
+                      (model.id === "preto"
+                        ? "linear-gradient(135deg, #2e2e38 0%, #0d0d12 100%)"
+                        : "linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)"),
+                    border:
+                      model.id === "branco"
+                        ? "1px solid rgba(255, 255, 255, 0.4)"
+                        : "1px solid rgba(255, 255, 255, 0.2)",
+                  }}
+                />
+                <span className="color-label">{model.colorName.split(" ")[0]}</span>
+              </button>
+            ))
+          ) : (
+            <>
+              <button
+                type="button"
+                className={`color-pill ${activeColor === "branco" ? "active" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onColorChange?.("branco");
+                }}
+                aria-label="Ver na cor Branca"
+                title="Branco"
+              >
+                <span
+                  className="color-dot"
+                  style={{
+                    background: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)",
+                    border: "1px solid rgba(255, 255, 255, 0.4)",
+                  }}
+                />
+                <span className="color-label">Branco</span>
+              </button>
 
-          <button
-            type="button"
-            className={`color-pill ${activeColor === "preto" ? "active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onColorChange?.("preto");
-            }}
-            aria-label="Ver DISUP na cor Preta"
-            title="DISUP Preto"
-          >
-            <span
-              className="color-dot"
-              style={{
-                background: "linear-gradient(135deg, #2e2e38 0%, #0d0d12 100%)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-              }}
-            />
-            <span className="color-label">Preto</span>
-          </button>
+              <button
+                type="button"
+                className={`color-pill ${activeColor === "preto" ? "active" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onColorChange?.("preto");
+                }}
+                aria-label="Ver na cor Preta"
+                title="Preto"
+              >
+                <span
+                  className="color-dot"
+                  style={{
+                    background: "linear-gradient(135deg, #2e2e38 0%, #0d0d12 100%)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                  }}
+                />
+                <span className="color-label">Preto</span>
+              </button>
+            </>
+          )}
         </div>
 
         {/* 360 Rotate Hint or Reset button */}

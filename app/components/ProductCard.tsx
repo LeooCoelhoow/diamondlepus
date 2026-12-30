@@ -22,7 +22,8 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onClick }: ProductCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [activeColor, setActiveColor] = useState<"branco" | "preto">("branco");
+  const initialColor = (product.models3D?.[0]?.id as "branco" | "preto") || "branco";
+  const [activeColor, setActiveColor] = useState<"branco" | "preto">(initialColor);
 
   // Track drag distance to differentiate between 3D model rotation and card click
   const pointerStart = useRef({ x: 0, y: 0 });
@@ -117,9 +118,12 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
           {/* 3D Model Interactive Preview Area */}
           <div className="card-preview-area">
             <Product3DViewer
+              models={product.models3D}
+              productName={product.name}
               activeColor={activeColor}
               onColorChange={setActiveColor}
               badge={product.badge}
+              scale={product.modelScale}
             />
           </div>
 

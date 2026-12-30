@@ -2,7 +2,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Isometra&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Lily+Script+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap');
 
 @import "tailwindcss";
 
@@ -694,10 +694,10 @@ body {
 }
 
 .card-name {
-  font-family: "Lily Script One", cursive;
+  font-family: "Changa One", sans-serif;
   font-size: 3.5rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   color: var(--text-primary);
   margin-bottom: 0.4rem;
 

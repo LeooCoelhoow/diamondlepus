@@ -93,6 +93,8 @@ function ModelMesh({ modelUrl }: ModelMeshProps) {
 // Preload models for instantaneous rendering
 useGLTF.preload("/products/disup/Disup-branco.glb");
 useGLTF.preload("/products/disup/Disup-preto.glb");
+useGLTF.preload("/products/KitParede/KITPAREDE-BRANCO.glb");
+useGLTF.preload("/products/KitParede/KITPAREDE-PRETO.glb");
 
 /* ── Inner 3D Scene for Each Card ── */
 interface SceneProps {
@@ -100,6 +102,7 @@ interface SceneProps {
   isInteracting: boolean;
   setIsInteracting: (val: boolean) => void;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
+  scale?: number;
 }
 
 function SceneContents({
@@ -107,6 +110,7 @@ function SceneContents({
   isInteracting,
   setIsInteracting,
   controlsRef,
+  scale = 0.016,
 }: SceneProps) {
   const groupRef = useRef<THREE.Group>(null!);
   const resumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -149,7 +153,7 @@ function SceneContents({
       <ModelErrorBoundary fallback={<Fallback3DPlaceholder />}>
         <Suspense fallback={<Fallback3DPlaceholder />}>
           <group ref={groupRef}>
-            <Center scale={0.016}>
+            <Center scale={scale}>
               <ModelMesh key={modelUrl} modelUrl={modelUrl} />
             </Center>
           </group>
@@ -253,6 +257,7 @@ function Modal3DCard({ model, isSelected, onSelect }: Modal3DCardProps) {
             isInteracting={isInteracting}
             setIsInteracting={setIsInteracting}
             controlsRef={controlsRef}
+            scale={model.scale}
           />
         </Canvas>
       </div>

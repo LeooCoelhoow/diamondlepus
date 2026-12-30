@@ -19,6 +19,12 @@ export interface Product3DModel {
   badge: string;
   tagline: string;
   description: string;
+  scale?: number;
+}
+
+export interface ProductValueProp {
+  title: string;
+  description: string;
 }
 
 export interface Product {
@@ -35,6 +41,8 @@ export interface Product {
   specs: ProductSpec[];
   badge?: string;
   models3D?: Product3DModel[];
+  modelScale?: number;
+  valueProps?: ProductValueProp[];
 }
 
 export const products: Product[] = [
@@ -46,8 +54,8 @@ export const products: Product[] = [
       "Suporte de lata impresso em 3D com design exclusivo. Disponível com personalização de iniciais para tornar único.",
     longDescription:
       "O DISUP é um suporte de lata com design orgânico e elegante, inspirado em formas naturais. Cada peça é produzida individualmente com filamento de alta qualidade. A opção personalizada traz as iniciais do cliente em relevo no escudo frontal da peça — ideal para presente ou coleção pessoal.",
-    price: 129.9,
-    priceCustom: 149.9,
+    price: 84.90,
+    priceCustom: 99.90,
     currency: "BRL",
     customizable: true,
     badge: "Personalizável",
@@ -100,25 +108,39 @@ export const products: Product[] = [
       { label: "Personalização", value: "Iniciais em relevo (2 letras)" },
       { label: "Prazo de produção", value: "3–5 dias úteis" },
     ],
+    valueProps: [
+      {
+        title: "Impressão 3D de Alta Resolução",
+        description: "Geometria lapidada com precisão dimensional e estética orgânica sofisticada.",
+      },
+      {
+        title: "Empunhadura Ergonômica",
+        description: "Encaixe perfeito para latas de 350ml e 473ml, mantendo o conforto térmico da pegada.",
+      },
+      {
+        title: "Gravação Exclusiva",
+        description: "Opção de iniciais em relevo no escudo frontal para tornar sua peça verdadeiramente única.",
+      },
+    ],
   },
 
   {
-    id: "hamus-adamantinus",
-    name: "Hamus Adamantinus",
+    id: "wallepus",
+    name: "Wallepus",
     tagline: "O seu suporte de headset e controle",
     description:
-      "Suporte de lata impresso em 3D com design exclusivo. Disponível com personalização de iniciais para tornar único.",
+      "Suporte de parede impresso em 3D para headset e controles de videogame. Design exclusivo, geométrico e de alta resistência.",
     longDescription:
-      "O DISUP é um suporte de lata com design orgânico e elegante, inspirado em formas naturais. Cada peça é produzida individualmente com filamento de alta qualidade. A opção personalizada traz as iniciais do cliente em relevo no escudo frontal da peça — ideal para presente ou coleção pessoal.",
-    price: 79.9,
-    priceCustom: 99.9,
+      "O Wallepus é um suporte de parede meticulosamente projetado para acomodar headset e controles com total estabilidade e estilo. Produzido com filamento de alta qualidade e precisão de impressão 3D, organiza o seu setup gamer com a identidade refinada da Diamond Lepus.",
+    price: 64.90,
+    priceCustom: 79.90,
     currency: "BRL",
     customizable: true,
     badge: "Personalizável",
     models3D: [
       {
         id: "branco",
-        name: "DISUP Branco Ártico",
+        name: "Wallepus Branco Ártico",
         colorName: "Branco Ártico",
         modelUrl: "/products/KitParede/KITPAREDE-BRANCO.glb",
         colorHex: "#f8fafc",
@@ -129,7 +151,7 @@ export const products: Product[] = [
       },
       {
         id: "preto",
-        name: "DISUP Preto Ônix",
+        name: "Wallepus Preto Ônix",
         colorName: "Preto Ônix",
         modelUrl: "/products/KitParede/KITPAREDE-PRETO.glb",
         colorHex: "#121217",
@@ -142,27 +164,41 @@ export const products: Product[] = [
     images: [
       {
         src: "/products/disup/disup-branco.svg",
-        alt: "DISUP na cor branca",
+        alt: "Wallepus na cor branca",
         color: "Branco",
       },
       {
         src: "/products/disup/disup-creme.svg",
-        alt: "DISUP na cor creme",
+        alt: "Wallepus na cor creme",
         color: "Creme",
       },
       {
         src: "/products/disup/disup-amarelo.svg",
-        alt: "DISUP na cor amarela",
-        color: "Amarelo",
+        alt: "Wallepus na cor preta",
+        color: "Preto",
       },
     ],
     specs: [
-      { label: "Material", value: "PLA de alta resistência" },
-      { label: "Dimensões", value: "≈ 12 × 8 × 10 cm" },
-      { label: "Compatível com", value: "Latas 350ml e 473ml" },
+      { label: "Material", value: "PLA de alta resistência mecânica" },
+      { label: "Dimensões", value: "≈ 16 × 7 × 4 cm" },
+      { label: "Compatível com", value: "Headsets e controles (Xbox, PlayStation e afins)" },
       { label: "Cores disponíveis", value: "Branco Ártico e Preto Ônix" },
-      { label: "Personalização", value: "Iniciais em relevo (2 letras)" },
+      { label: "Fixação", value: "Fita dupla-face extraforte ou parafusos" },
       { label: "Prazo de produção", value: "3–5 dias úteis" },
+    ],
+    valueProps: [
+      {
+        title: "Impressão 3D de Alta Resolução",
+        description: "Estrutura reforçada com precisão milimétrica e acabamento estético sofisticado.",
+      },
+      {
+        title: "Suporte Integrado Gamer",
+        description: "Acomoda confortavelmente seu headset e controles, mantendo os cabos e acessórios alinhados.",
+      },
+      {
+        title: "Instalação Versátil",
+        description: "Fixação limpa e segura na parede, transformando periféricos em parte da decoração do setup.",
+      },
     ],
   },
 ];
